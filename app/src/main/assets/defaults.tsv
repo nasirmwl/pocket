@@ -1,0 +1,26 @@
+# Pocket first-run defaults. Read ONCE, the very first time Pocket starts (later changes are
+# made on the phone: long-press an app -> Rename / Add to favorites). Lines starting with # are ignored.
+#
+# Format: three columns separated by a single TAB character:
+#   type<TAB>package/activity<TAB>value
+#
+#   alias    package/activity   the name you want to see (it is shown lower-case, spaces become dashes)
+#   fav      package/activity   (empty)          pin to the home screen, in this order (max 10)
+#   gesture  left|right|clock   package/activity swipe left, swipe right, or tap the clock to open this app
+#
+# "package/*" matches any activity of that package, so you only need the package name.
+# Find package names with:  adb shell pm list packages     (or Settings -> Apps -> the app)
+# Apps that aren't installed are simply skipped.
+#
+# Examples (generic Android / Google apps, edit freely):
+alias	com.google.android.dialer/*	phone
+alias	com.google.android.apps.messaging/*	sms
+alias	com.android.chrome/*	web
+alias	com.google.android.GoogleCamera/*	cam
+alias	com.android.settings/*	settings
+fav	com.google.android.dialer/*	
+fav	com.google.android.apps.messaging/*	
+fav	com.android.chrome/*	
+gesture	left	com.google.android.GoogleCamera/*
+gesture	right	com.android.chrome/*
+gesture	clock	com.google.android.deskclock/*

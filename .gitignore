@@ -1,0 +1,27 @@
+# Gradle / Android Studio
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.idea/
+*.iml
+.externalNativeBuild/
+.cxx/
+
+# Machine-specific settings (SDK path, your VPN profile id)
+local.properties
+
+# Build outputs
+*.apk
+*.aab
+output-metadata.json
+
+# Signing keys: never commit these
+*.jks
+*.keystore
+keystore.properties
+
+# OS junk
+.DS_Store
+Thumbs.db
