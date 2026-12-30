@@ -73,9 +73,24 @@ Pocket is in the same family as other minimalist launchers (for example Olaunche
 
 ## Screenshots
 
-> _Screenshots go here._ Put PNGs in `docs/screenshots/` and reference them, e.g.:
->
-> `![Home screen](docs/screenshots/home.png)` · `![Search](docs/screenshots/search.png)` · `![Commands](docs/screenshots/commands.png)`
+Taken on a real phone. The home screen is cropped above the favourites list.
+
+<p align="center">
+  <img src="screenshots/home.png" width="270" alt="Home screen: clock, date, battery, task count, VPN switch"><br>
+  <sub><b>Home</b> — clock, date, battery, open tasks, VPN switch (favourites sit below)</sub>
+</p>
+
+| Alarm command | Timer command | Task command |
+|:---:|:---:|:---:|
+| <img src="screenshots/alarm.png" width="230" alt="Typing alarm fri 7:30 gym shows a preview row"> | <img src="screenshots/timer.png" width="230" alt="Typing timer 25m tea shows a preview row"> | <img src="screenshots/task.png" width="230" alt="Typing task review slides due:fri shows a preview row"> |
+| `alarm fri 7:30 gym` | `timer 25m tea` | `task review slides due:fri` |
+
+| Calculator | Settings shortcut |
+|:---:|:---:|
+| <img src="screenshots/calc.png" width="230" alt="Typing =2^10*3 shows = 3072"> | <img src="screenshots/settings.png" width="230" alt="Typing >blue shows the bluetooth shortcut"> |
+| `=2^10*3` | `>blue` |
+
+The row above the search line is what **Enter** runs.
 
 ---
 
