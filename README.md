@@ -296,23 +296,65 @@ While you are still typing a command word (`tas`, `ala`, `tim`…), Pocket shows
 
 ### Music
 
-Pocket has a small built-in music player for **YouTube playlists**. It plays audio only, keeps going with the screen off, and gives you the normal Android media notification, lock-screen controls and headphone buttons.
+Pocket has a small built-in music player for **YouTube playlists**: type a word, music starts, the
+screen goes off, it keeps playing. Type `rap`, you get rap; type `lofi`, you get lo-fi. No YouTube app, no video, no ads in between songs, no account.
 
-Out of the box there are no categories. You add your own playlists in [`MusicCategories.kt`](#adding-music-categories). Then:
+**Why it is there.** Most music on a phone is "put on that one playlist again". With a normal app
+that means: unlock, find the app, wait, search or scroll, tap. In Pocket it is: swipe up, type
+`lofi`, Enter. Your playlists stay on YouTube, where you already keep them, and you give each
+one a short name such as `rap` or `lofi`.
+
+Out of the box there are no categories. You add your own in
+[`MusicCategories.kt`](#adding-music-categories): a **name** plus one or more **playlist ids**.
+
+#### Commands
 
 | You type | What happens |
 |---|---|
-| `lofi` | Plays the `lofi` category. A category with a **single** playlist plays **in order** and **resumes** where you stopped last time. |
-| `lofi -s` | Plays it **shuffled**. A category with **several** playlists is always mixed together and shuffled, with duplicates removed. |
-| `lo` | Any category starting with `lo` shows up; tap it or press Enter |
+| `rap` | Plays your `rap` playlist **in order**, and **resumes** where you stopped last time, down to the second. |
+| `rap -s` | Plays it **shuffled**, starting fresh. |
+| `lofi` | Same for `lofi`: in order, resumes. Great to leave running while you work. |
+| `lofi -s` | Lo-fi, shuffled. |
+| `lo` | Every category starting with `lo` shows up; tap one or press Enter for the best match |
 | `music` | Lists all your categories |
-| `stop` | `■ stop music` appears while something is loaded |
+| `stop` | Shows `■ stop music` while something is loaded |
 
-Starting a category replaces whatever was playing. On the home screen, the **now playing** line: tap = pause/play, long-press = next song. Songs that are unavailable are skipped automatically; after 5 failures in a row it stops (usually that means you're offline).
+A category can also hold **several playlists** (say, three rap playlists under one `rap`). Then it
+always mixes all their songs together, plays a song that is in two playlists only once, and
+shuffles.
 
-Playlist contents are cached on the phone for 12 hours, so starting a category again is quick.
+<p align="center">
+  <img src="screenshots/music-rap.png" width="380" alt="Typing rap shows the music row ♪ rap"><br>
+  <img src="screenshots/music-lofi.png" width="380" alt="Typing lofi -s shows ♪ lofi · shuffle"><br>
+  <sub><code>rap</code> plays in order · <code>lofi -s</code> plays shuffled — press Enter to start</sub>
+</p>
 
-> YouTube access uses the open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) library. When YouTube changes things, music may stop working until that library is updated (bump its version in `app/build.gradle.kts`). Respect YouTube's terms and the rights of the artists in your country.
+#### While it plays
+
+- **Home screen:** a now-playing line appears under the status row: `♪ song title` (or `❚❚ song
+  title` when paused). **Tap** = pause / play, **long-press** = next song.
+- **Everywhere else:** the normal Android media notification, lock-screen controls, Bluetooth and
+  headphone buttons (play/pause, next, previous) all work, because the player is a standard
+  Android media session.
+- **One player at a time.** Starting a category replaces whatever was playing; music never stacks.
+- **Broken songs are skipped.** Deleted, private or region-blocked videos are skipped automatically.
+  After 5 failures in a row it stops, which usually means you are offline.
+- **Your place is kept.** For in-order categories, the position is saved every 15 seconds and when
+  the song changes, so the next `lofi` continues mid-song, even after a reboot.
+
+#### Data and battery
+
+- Audio only, never video: roughly **50–70 MB per hour** on mobile data, a fraction of what the
+  YouTube app uses for the same song with video.
+- Playlist contents (titles and ids, not audio) are cached for **12 hours**, so starting a category
+  again is instant and costs almost no data.
+- Stream links are looked up only for the song about to play, and reused for 4 hours.
+- Nothing is downloaded for offline listening: it streams.
+
+> YouTube access uses the open-source [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor)
+> library (the engine of the NewPipe app). When YouTube changes things, music may stop working until
+> that library is updated: bump its version in `app/build.gradle.kts` and rebuild. Respect YouTube's
+> terms and the rights of the artists in your country.
 
 ### VPN switch
 
@@ -396,8 +438,8 @@ Edit `app/src/main/java/app/pocket/MusicCategories.kt`:
 ```kotlin
 private val defined = listOf(
     Category("lofi", listOf("PLxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")),             // one playlist: in order, resumes
+    Category("rap", listOf("PLyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy")),
     Category("party", listOf("PLaaaaaaaaaaaaaaaa", "PLbbbbbbbbbbbbbbbb")),        // several: mixed + shuffled
-    Category("focus", listOf("PLcccccccccccccccc")),
 )
 ```
 

@@ -15,6 +15,7 @@ package app.pocket
 object MusicCategories {
     private val defined = listOf(
         Category("lofi", listOf("YOUR_PLAYLIST_ID")),
+        Category("rap", listOf("YOUR_PLAYLIST_ID")),
         Category("party", listOf("YOUR_FIRST_PLAYLIST_ID", "YOUR_SECOND_PLAYLIST_ID")),
     )
 
